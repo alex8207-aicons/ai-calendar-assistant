@@ -10,10 +10,6 @@ app.get("/", (req, res) => {
     res.sendFile(__dirname + "/index.html");
 });
 
-app.get("/", (req, res) => {
-    res.send("Backend OK !");
-});
-
 app.post("/api/chat", async (req, res) => {
     console.log(req.body);
 
