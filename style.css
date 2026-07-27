@@ -1,36 +1,40 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-body {
-    font-family: "Inter", sans-serif;
-    background: linear-gradient(135deg, #eef4ff 0%, #f8f9ff 100%);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #1f2937;
-    padding: 40px 20px;
+body{
+    font-family:"Inter",sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#1f2937;
+    padding:40px 20px;
+    overflow-x:hidden;
 }
 
 .background{
     position:fixed;
     inset:0;
     background:
-        radial-gradient(circle at top left,#dbeafe 0%,transparent 35%),
-        radial-gradient(circle at bottom right,#ddd6fe 0%,transparent 35%);
+        radial-gradient(circle at top left,rgba(59,130,246,.35),transparent 35%),
+        radial-gradient(circle at bottom right,rgba(124,58,237,.35),transparent 35%);
     z-index:-1;
 }
 
 .container{
     width:100%;
     max-width:900px;
-    background:#ffffff;
-    border-radius:24px;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:28px;
     padding:40px;
-    box-shadow:0 25px 60px rgba(15,23,42,.12);
+    box-shadow:0 35px 80px rgba(0,0,0,.35);
+    animation:fadeUp .7s ease;
 }
 
 .hero{
@@ -39,76 +43,105 @@ body {
 }
 
 .logo{
-    width:80px;
-    height:80px;
+    width:82px;
+    height:82px;
     margin:auto;
-    border-radius:20px;
+    border-radius:22px;
     background:linear-gradient(135deg,#2563eb,#7c3aed);
     display:flex;
     justify-content:center;
     align-items:center;
-    font-size:36px;
-    color:white;
+    font-size:38px;
+    color:#fff;
     margin-bottom:20px;
+    box-shadow:0 15px 35px rgba(37,99,235,.35);
+    transition:.3s;
+}
+
+.logo:hover{
+    transform:rotate(8deg) scale(1.08);
 }
 
 .hero h1{
-    font-size:2.2rem;
+    font-size:2.3rem;
     margin-bottom:10px;
 }
 
 .hero p{
     color:#6b7280;
-    font-size:1rem;
 }
 
 .quick-actions{
     display:grid;
     grid-template-columns:repeat(2,1fr);
-    gap:15px;
+    gap:16px;
     margin-bottom:35px;
 }
 
 .action-card{
     background:#f8fafc;
     border:1px solid #e5e7eb;
-    border-radius:16px;
-    padding:20px;
+    border-radius:18px;
+    padding:22px;
     text-align:center;
     cursor:pointer;
-    transition:.25s;
+    transition:.3s;
     font-size:1.05rem;
 }
 
 .action-card span{
     display:block;
-    margin-top:10px;
+    margin-top:12px;
     font-weight:600;
 }
 
 .action-card:hover{
-    transform:translateY(-4px);
+    transform:translateY(-8px) scale(1.02);
     background:white;
-    box-shadow:0 15px 30px rgba(0,0,0,.08);
+    box-shadow:0 20px 40px rgba(37,99,235,.15);
 }
 
 .chat{
     margin-bottom:25px;
 }
 
+#chat{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.user-message{
+    align-self:flex-end;
+    width:75%;
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    color:white;
+    padding:18px;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(37,99,235,.25);
+    animation:fadeUp .3s;
+}
+
+.user-message strong{
+    display:block;
+    margin-bottom:8px;
+}
+
 .assistant-message{
-    background:#eff6ff;
-    border-left:5px solid #2563eb;
-    padding:22px;
-    border-radius:16px;
-    line-height:1.7;
+    align-self:flex-start;
+    width:75%;
+    background:white;
+    border:1px solid #e5e7eb;
+    padding:18px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.06);
+    animation:fadeUp .3s;
 }
 
 .assistant-message strong{
     display:block;
-    margin-bottom:12px;
+    margin-bottom:8px;
     color:#2563eb;
-    font-size:1.1rem;
 }
 
 textarea{
@@ -116,40 +149,61 @@ textarea{
     min-height:130px;
     resize:none;
     border:1px solid #d1d5db;
-    border-radius:16px;
+    border-radius:18px;
     padding:18px;
     font-size:16px;
     font-family:inherit;
     outline:none;
-    transition:.2s;
+    transition:.25s;
 }
 
 textarea:focus{
     border-color:#2563eb;
-    box-shadow:0 0 0 4px rgba(37,99,235,.15);
+    box-shadow:0 0 0 5px rgba(37,99,235,.15);
 }
 
 button{
     width:100%;
     margin-top:18px;
     border:none;
-    border-radius:14px;
+    border-radius:16px;
     background:linear-gradient(135deg,#2563eb,#7c3aed);
     color:white;
     font-size:17px;
     font-weight:600;
     padding:16px;
     cursor:pointer;
-    transition:.25s;
+    transition:.3s;
 }
 
 button:hover{
-    transform:translateY(-2px);
-    box-shadow:0 15px 25px rgba(37,99,235,.30);
+    transform:translateY(-3px);
+    box-shadow:0 20px 40px rgba(37,99,235,.35);
 }
 
 button:active{
     transform:scale(.98);
+}
+
+.assistant-message:last-child p{
+    animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+    0%{opacity:.4;}
+    50%{opacity:1;}
+    100%{opacity:.4;}
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 @media(max-width:700px){
@@ -166,66 +220,9 @@ button:active{
         font-size:1.8rem;
     }
 
-}/* ===== Messages du chat ===== */
-
-.user-message{
-    background:linear-gradient(135deg,#2563eb,#4f46e5);
-    color:white;
-    padding:18px;
-    border-radius:18px;
-    margin:18px 0;
-    margin-left:25%;
-    box-shadow:0 10px 25px rgba(37,99,235,.25);
-}
-
-.user-message strong{
-    display:block;
-    margin-bottom:8px;
-}
-
-.assistant-message{
-    background:#f8fafc;
-    border:1px solid #e5e7eb;
-    padding:18px;
-    border-radius:18px;
-    margin:18px 0;
-    margin-right:25%;
-    box-shadow:0 10px 20px rgba(0,0,0,.05);
-}
-
-.assistant-message strong{
-    display:block;
-    margin-bottom:8px;
-    color:#2563eb;
-}
-
-.assistant-message pre{
-    white-space:pre-wrap;
-    word-break:break-word;
-    margin-top:10px;
-    font-family:Consolas, monospace;
-    background:#eef2ff;
-    padding:12px;
-    border-radius:10px;
-}
-.assistant-message:last-child p {
-
-    animation: pulse 1.2s infinite;
-
-}
-
-@keyframes pulse {
-
-    0% {
-        opacity: 0.4;
-    }
-
-    50% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0.4;
+    .user-message,
+    .assistant-message{
+        width:100%;
     }
 
 }
