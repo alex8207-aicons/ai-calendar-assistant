@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AI Calendar Assistant</title>
 
-    <!-- Police -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
 <div class="background"></div>
@@ -21,32 +25,36 @@
 
     <header class="hero">
 
-        <div class="logo">🤖</div>
+        <div class="logo">
+            🤖
+        </div>
 
         <h1>AI Calendar Assistant</h1>
 
-        <p>Organisez votre agenda grâce à l'intelligence artificielle.</p>
+        <p>
+            Organisez votre agenda grâce à l'intelligence artificielle.
+        </p>
 
     </header>
 
     <section class="quick-actions">
 
-        <div class="action-card">
+        <div class="action-card" data-prompt="Ajoute un événement demain à 14h.">
             📅
             <span>Créer un événement</span>
         </div>
 
-        <div class="action-card">
+        <div class="action-card" data-prompt="Modifie mon prochain rendez-vous.">
             ✏️
             <span>Modifier un rendez-vous</span>
         </div>
 
-        <div class="action-card">
+        <div class="action-card" data-prompt="Supprime mon rendez-vous de demain.">
             ❌
             <span>Supprimer un événement</span>
         </div>
 
-        <div class="action-card">
+        <div class="action-card" data-prompt="Quels sont mes événements aujourd'hui ?">
             🔍
             <span>Consulter mon agenda</span>
         </div>
@@ -58,6 +66,7 @@
         <div id="chat">
 
             <div class="assistant-message">
+
                 <strong>🤖 Assistant</strong>
 
                 <p>👋 Bonjour !</p>
@@ -69,6 +78,7 @@
                 <p>
                     Que souhaitez-vous faire aujourd'hui ?
                 </p>
+
             </div>
 
         </div>
@@ -93,4 +103,5 @@
 <script src="script.js"></script>
 
 </body>
+
 </html>
