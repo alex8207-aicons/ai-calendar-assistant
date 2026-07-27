@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Calendar Assistant</title>
+
+    <!-- Police Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <header class="hero">
+
+        <div class="logo">
+            🤖
+        </div>
+
+        <h1>AI Calendar Assistant</h1>
+
+        <p>
+            Organisez votre agenda grâce à l'intelligence artificielle.
+        </p>
+
+    </header>
+
+    <section class="quick-actions">
+
+        <div class="action-card">
+            📅
+            <span>Créer un événement</span>
+        </div>
+
+        <div class="action-card">
+            ✏️
+            <span>Modifier un rendez-vous</span>
+        </div>
+
+        <div class="action-card">
+            ❌
+            <span>Supprimer un événement</span>
+        </div>
+
+        <div class="action-card">
+            🔍
+            <span>Consulter mon agenda</span>
+        </div>
+
+    </section>
+
+    <section class="chat">
+
+        <div id="response" class="assistant-message">
+
+            <strong>Assistant</strong>
+
+            <p>
+                👋 Bonjour !
+            </p>
+
+            <p>
+                Je peux créer, modifier ou supprimer vos événements Google Agenda.
+            </p>
+
+            <p>
+                Que souhaitez-vous faire aujourd'hui ?
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="composer">
+
+        <textarea
+            id="message"
+            placeholder="Exemple : Ajoute une réunion demain à 15h avec Paul">
+        </textarea>
+
+        <button id="sendBtn">
+            ➜ Envoyer
+        </button>
+
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
