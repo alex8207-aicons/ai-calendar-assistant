@@ -208,3 +208,24 @@ button:active{
     padding:12px;
     border-radius:10px;
 }
+.assistant-message:last-child p {
+
+    animation: pulse 1.2s infinite;
+
+}
+
+@keyframes pulse {
+
+    0% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.4;
+    }
+
+}

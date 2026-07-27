@@ -49,7 +49,7 @@ async function sendMessage() {
     messageInput.focus();
 
     // Message temporaire
-    const loading = addAssistantMessage("⏳ Analyse de votre demande...");
+   const loading = addAssistantMessage("🤖 L'assistant réfléchit...");
 
     try {
 
@@ -92,5 +92,18 @@ messageInput.addEventListener("keydown", function (e) {
         sendMessage();
 
     }
+
+});
+const actionCards = document.querySelectorAll(".action-card");
+
+actionCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        messageInput.value = card.dataset.prompt;
+
+        messageInput.focus();
+
+    });
 
 });
