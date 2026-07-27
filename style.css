@@ -166,4 +166,45 @@ button:active{
         font-size:1.8rem;
     }
 
+}/* ===== Messages du chat ===== */
+
+.user-message{
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    color:white;
+    padding:18px;
+    border-radius:18px;
+    margin:18px 0;
+    margin-left:25%;
+    box-shadow:0 10px 25px rgba(37,99,235,.25);
+}
+
+.user-message strong{
+    display:block;
+    margin-bottom:8px;
+}
+
+.assistant-message{
+    background:#f8fafc;
+    border:1px solid #e5e7eb;
+    padding:18px;
+    border-radius:18px;
+    margin:18px 0;
+    margin-right:25%;
+    box-shadow:0 10px 20px rgba(0,0,0,.05);
+}
+
+.assistant-message strong{
+    display:block;
+    margin-bottom:8px;
+    color:#2563eb;
+}
+
+.assistant-message pre{
+    white-space:pre-wrap;
+    word-break:break-word;
+    margin-top:10px;
+    font-family:Consolas, monospace;
+    background:#eef2ff;
+    padding:12px;
+    border-radius:10px;
 }

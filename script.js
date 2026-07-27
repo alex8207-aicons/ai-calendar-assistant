@@ -1,14 +1,46 @@
 const button = document.getElementById("sendBtn");
+const messageInput = document.getElementById("message");
+const chat = document.getElementById("response");
 
-button.addEventListener("click", async function () {
+// Message de l'utilisateur
+function addUserMessage(text) {
+    const msg = document.createElement("div");
+    msg.className = "user-message";
+    msg.innerHTML = `
+        <strong>👤 Vous</strong>
+        <p>${text}</p>
+    `;
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+}
 
-    const message = document.getElementById("message").value;
+// Message de l'assistant
+function addAssistantMessage(text) {
+    const msg = document.createElement("div");
+    msg.className = "assistant-message";
+    msg.innerHTML = `
+        <strong>🤖 Assistant</strong>
+        <p>${text.replace(/\n/g, "<br>")}</p>
+    `;
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+}
 
-    document.getElementById("response").innerHTML = "⏳ Envoi...";
+async function sendMessage() {
+
+    const message = messageInput.value.trim();
+
+    if (!message) return;
+
+    addUserMessage(message);
+
+    messageInput.value = "";
+
+    addAssistantMessage("⏳ Analyse de votre demande...");
 
     try {
 
-const response = await fetch("https://ai-calendar-assistant-8qyg.onrender.com/api/chat", {
+        const response = await fetch("/api/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -20,13 +52,32 @@ const response = await fetch("https://ai-calendar-assistant-8qyg.onrender.com/ap
 
         const data = await response.json();
 
-        document.getElementById("response").innerHTML =
-            JSON.stringify(data, null, 2);
+        // Supprime le message "Analyse..."
+        chat.lastElementChild.remove();
+
+        // Affiche uniquement la réponse de l'IA
+        addAssistantMessage(data.output);
 
     } catch (error) {
 
-        document.getElementById("response").innerHTML =
-            "❌ Erreur : " + error.message;
+        chat.lastElementChild.remove();
+
+        addAssistantMessage(
+            "❌ Erreur : " + error.message
+        );
+    }
+}
+
+button.addEventListener("click", sendMessage);
+
+// Entrée = envoyer
+messageInput.addEventListener("keydown", function (e) {
+
+    if (e.key === "Enter" && !e.shiftKey) {
+
+        e.preventDefault();
+
+        sendMessage();
 
     }
 
