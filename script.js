@@ -1,29 +1,40 @@
 const button = document.getElementById("sendBtn");
 const messageInput = document.getElementById("message");
-const chat = document.getElementById("response");
+const chat = document.getElementById("chat");
 
-// Message de l'utilisateur
-function addUserMessage(text) {
-    const msg = document.createElement("div");
-    msg.className = "user-message";
-    msg.innerHTML = `
-        <strong>👤 Vous</strong>
-        <p>${text}</p>
-    `;
-    chat.appendChild(msg);
+// Défilement automatique
+function scrollToBottom() {
     chat.scrollTop = chat.scrollHeight;
 }
 
-// Message de l'assistant
+// Message utilisateur
+function addUserMessage(text) {
+    const msg = document.createElement("div");
+    msg.className = "user-message";
+
+    msg.innerHTML = `
+        <strong>👤 Vous</strong>
+        <p>${text.replace(/\n/g, "<br>")}</p>
+    `;
+
+    chat.appendChild(msg);
+    scrollToBottom();
+}
+
+// Message assistant
 function addAssistantMessage(text) {
     const msg = document.createElement("div");
     msg.className = "assistant-message";
+
     msg.innerHTML = `
         <strong>🤖 Assistant</strong>
         <p>${text.replace(/\n/g, "<br>")}</p>
     `;
+
     chat.appendChild(msg);
-    chat.scrollTop = chat.scrollHeight;
+    scrollToBottom();
+
+    return msg;
 }
 
 async function sendMessage() {
@@ -35,8 +46,10 @@ async function sendMessage() {
     addUserMessage(message);
 
     messageInput.value = "";
+    messageInput.focus();
 
-    addAssistantMessage("⏳ Analyse de votre demande...");
+    // Message temporaire
+    const loading = addAssistantMessage("⏳ Analyse de votre demande...");
 
     try {
 
@@ -52,25 +65,24 @@ async function sendMessage() {
 
         const data = await response.json();
 
-        // Supprime le message "Analyse..."
-        chat.lastElementChild.remove();
+        // On retire le message de chargement
+        loading.remove();
 
-        // Affiche uniquement la réponse de l'IA
-        addAssistantMessage(data.output);
+        // Affiche uniquement le texte renvoyé
+        addAssistantMessage(data.output || "Aucune réponse reçue.");
 
     } catch (error) {
 
-        chat.lastElementChild.remove();
+        loading.remove();
 
         addAssistantMessage(
-            "❌ Erreur : " + error.message
+            "❌ Une erreur est survenue : " + error.message
         );
     }
 }
 
 button.addEventListener("click", sendMessage);
 
-// Entrée = envoyer
 messageInput.addEventListener("keydown", function (e) {
 
     if (e.key === "Enter" && !e.shiftKey) {
