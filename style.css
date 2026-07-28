@@ -226,3 +226,35 @@ button:active{
     }
 
 }
+/* ===== Effets premium ===== */
+
+.user-message,
+.assistant-message{
+    transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.user-message:hover,
+.assistant-message:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 35px rgba(0,0,0,.12);
+}
+
+textarea,
+button,
+.action-card,
+.logo{
+    transition:all .3s ease;
+}
+
+textarea::placeholder{
+    color:#94a3b8;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+::selection{
+    background:#2563eb;
+    color:white;
+}

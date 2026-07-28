@@ -9,6 +9,7 @@ function scrollToBottom() {
 
 // Message utilisateur
 function addUserMessage(text) {
+
     const msg = document.createElement("div");
     msg.className = "user-message";
 
@@ -19,24 +20,28 @@ function addUserMessage(text) {
 
     chat.appendChild(msg);
     scrollToBottom();
+
 }
 
 // Message assistant
-function addAssistantMessage(text) {
+function addAssistantMessage(html) {
+
     const msg = document.createElement("div");
     msg.className = "assistant-message";
 
     msg.innerHTML = `
         <strong>🤖 Assistant</strong>
-        <p>${text.replace(/\n/g, "<br>")}</p>
+        <p>${html}</p>
     `;
 
     chat.appendChild(msg);
     scrollToBottom();
 
     return msg;
+
 }
 
+// Envoi
 async function sendMessage() {
 
     const message = messageInput.value.trim();
@@ -48,44 +53,59 @@ async function sendMessage() {
     messageInput.value = "";
     messageInput.focus();
 
-    // Message temporaire
-   const loading = addAssistantMessage("🤖 L'assistant réfléchit...");
+    // Animation pendant la réponse
+    const loading = addAssistantMessage(`
+        L'assistant réfléchit...
+        <span class="typing">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+    `);
 
     try {
 
         const response = await fetch("/api/chat", {
+
             method: "POST",
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify({
                 chatInput: message
             })
+
         });
 
         const data = await response.json();
 
-        // On retire le message de chargement
         loading.remove();
 
-        // Affiche uniquement le texte renvoyé
         addAssistantMessage(data.output || "Aucune réponse reçue.");
 
-    } catch (error) {
+    }
+
+    catch(error){
 
         loading.remove();
 
         addAssistantMessage(
             "❌ Une erreur est survenue : " + error.message
         );
+
     }
+
 }
 
+// Bouton
 button.addEventListener("click", sendMessage);
 
-messageInput.addEventListener("keydown", function (e) {
+// Entrée
+messageInput.addEventListener("keydown", function(e){
 
-    if (e.key === "Enter" && !e.shiftKey) {
+    if(e.key==="Enter" && !e.shiftKey){
 
         e.preventDefault();
 
@@ -94,11 +114,13 @@ messageInput.addEventListener("keydown", function (e) {
     }
 
 });
+
+// Cartes rapides
 const actionCards = document.querySelectorAll(".action-card");
 
-actionCards.forEach(card => {
+actionCards.forEach(card=>{
 
-    card.addEventListener("click", () => {
+    card.addEventListener("click",()=>{
 
         messageInput.value = card.dataset.prompt;
 
